@@ -49,8 +49,9 @@ GetNote Export → Parser → Score → LLM Inference → Validator → Article 
 
 ### 运行示例
 
-默认从当前目录的 `input/getnote-export.md` 读取，写到 `output/pilot`。
-可以通过 `--source` 和 `--output-dir` 指定其他位置。
+从仓库根目录运行。先把 GetNote 导出的 Markdown 放到 `input/getnote-export.md`，或用 `--source` 指向现有导出文件。仓库不附带导出文件；首次试用请使用虚构或已脱敏的笔记。
+
+`--dry-run` 只读取输入，并把候选笔记的标题、标签和分数打印到终端；不调用模型，也不创建输出文件。`heuristic` 在本机运行，默认写入 `output/pilot`；可用 `--output-dir` 指定空目录。模型模式会将用于分类的笔记内容交给相应的模型服务，不要用含敏感信息的导出试跑。
 
 ```bash
 # Dry-run：解析 + 选择候选（不写入文件）
@@ -68,6 +69,14 @@ python3 scripts/getnote_frontmatter_pipeline.py \
 ```
 
 `config.yaml.example` 目前仅作配置设计参考；脚本尚不支持 `--config`。
+
+### 离线验证
+
+在 macOS、Linux 或 WSL 中运行完整测试。部署脚本测试会调用 `/bin/bash`，但使用 Docker 替身，不需要运行真实 Docker。
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ### 容器运行
 
