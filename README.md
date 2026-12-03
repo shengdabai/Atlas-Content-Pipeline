@@ -72,6 +72,8 @@ python3 scripts/getnote_frontmatter_pipeline.py \
 
 ### 离线验证
 
+在 macOS、Linux 或 WSL 中运行完整测试。部署脚本测试会调用 `/bin/bash`，但使用 Docker 替身，不需要运行真实 Docker。
+
 ```bash
 python3 -m unittest discover -s tests
 ```
