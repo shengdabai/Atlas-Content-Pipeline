@@ -186,6 +186,7 @@ generated_at: "2026-01-01T12:00:00"
 ```
 atlas-content-pipeline/
 ├── README.md                              # 项目说明
+├── LICENSE                                # MIT 开源许可证
 ├── index.html                             # 静态落地页
 ├── public/robots.txt                      # 落地页 robots 配置
 ├── config.yaml.example                    # 配置设计参考（脚本尚未读取）
@@ -240,7 +241,7 @@ atlas-content-pipeline/
 
 ## 许可证
 
-MIT（见上方徽章）。仓库内目前没有单独的 `LICENSE` 文件。
+本项目采用 [MIT License](LICENSE) 开源。
 
 ## 支持项目
 
